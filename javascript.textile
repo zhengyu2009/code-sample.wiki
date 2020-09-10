@@ -1,5 +1,328 @@
 <pre><code>
 /**
+ * String
+ * Event
+ * Array
+ * 二次配列
+ * For in JS
+ * Class ES6
+ * JS DOM
+ * classList
+ * File API
+ * AJAX
+ */
+
+/***** String *****/
+// 文字連結
+str1 + str2;
+
+// 置換
+str.replace('対象文字','置換する文字');
+// すべての対象文字「,」を置換する
+elem.value = elem.value.replace(/,/g, '');
+
+// es6
+let message = `${student.name} please see ${teacher.name} in ${teacher.room} to pick up your report card.`;
+
+/***** Event******/
+// getElementsByClassNameに対するaddEventListener
+// 下記コードがエラーになった
+document.getElementsByClassName( "jpg" ).addEventListener( "click", function(e) {...});
+// forでloopの中で一つ一つaddEventListenerが必要となる
+var jpgBtn = document.getElementsByClassName( "jpg" );
+for (i = 0; i < jpgBtn.length; i++) {
+    jpgBtn[i].addEventListener( "click", function(e) {
+    console.log(this);
+    console.log(e);
+    });
+}
+
+// Submit
+// フォームを送信する前に自動でJavaScript関数が実行され、その後にフォームを送信する処理に移行できます。
+// onsubmitに"return false"の場合、submitしなくなる
+<form onsubmit="任意のJavaScript関数"></form>
+<form onsubmit="return validate()"></form>
+// validate()のみの場合、onsubmit="true/false"だけだから、常にsubmit. returnしなければいけない
+
+/***** Array *****/
+let fruits = ['Apple', 'Banana'];
+let len = fruits.length; // 2
+let last = fruits[fruits.length - 1]; // Banana
+let newLength = fruits.push('Orange') // ["Apple", "Banana", "Orange"]
+let last = fruits.pop() // remove Orange (from the end)
+let first = fruits.shift() // remove Apple from the front
+let newLength = fruits.unshift('Strawberry') // add to the front
+fruits.push('Mango') // ["Strawberry", "Banana", "Mango"]
+
+// Find the index of an item in the Array
+let pos = fruits.indexOf('Banana') // 1 
+let removedItem = fruits.splice(pos, 1) // ["Strawberry", "Mango"]
+
+// 空配列かどうか
+if(array.length) {
+
+}
+
+// get keys of 連想配列(object)
+Object.keys(validationErrors)
+
+/*****二次配列 ******/
+var orgSize = [];
+orgSize[0]['width'] = 120;
+// というふうにorgSizeを二次配列として使おうが、エラーになった。
+orgSize[0] = {width:120};
+// のように、さらに配列宣言をしないといけない。
+
+/***** For in JS *****/
+// [For loop]
+const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+for (let i = 0; i < digits.length; i++) {
+  console.log(digits[i]);
+}
+
+// [for...in loop]
+const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+for (const index in digits) {
+  console.log(digits[index]);
+}
+
+// for...in loops loop over all enumerable properties, 
+// this means if you add any additional properties to the array's prototype, 
+// then those properties will also appear in the loop.
+Array.prototype.decimalfy = function() {
+  for (let i = 0; i < this.length; i++) {
+    this[i] = this[i].toFixed(2);
+  }
+};
+
+const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+for (const index in digits) {
+  console.log(digits[index]);
+}
+
+/* Prints:
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+function() {
+ for (let i = 0; i < this.length; i++) {
+  this[i] = this[i].toFixed(2);
+ }
+}
+*/
+
+// [for...of loop]
+// The for...of loop will only loop over the values in the object. 
+// for...in loopだとfunctionもloopの対象だが、for...of loopは対象外
+const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+for (const digit of digits) {
+  console.log(digit);
+}
+
+// [forEach loop]
+// forEach() is actually an array METHOD, so it can only be used exclusively with arrays. 
+// There is also no way to stop or break a forEach loop.
+// querySelectorAllの結果に対して適用できる
+// Array.from()によって、Map/SetをArrayへ変換可能
+
+const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+digits.forEach(function(value){console.log(value)})
+
+// callback functionに、引数３つ指定できる
+array.forEach( function( value, index, array ) {
+
+  // 繰り返し処理を書く
+
+});
+/* 
+value：配列データの値
+index：配列のインデックス番号
+array：現在処理している配列
+*/
+
+// jquery each
+$('input[type=file]').each(function(index, elem) {
+  if (elem.files[0]) {
+      // 1つでもファイルが選択された場合
+      isFileSelected = true
+      return false; // each loop抜ける
+  }
+})
+
+// [Spread operator]
+const fruits = ["apples", "bananas", "pears"];
+const vegetables = ["corn", "potatoes", "carrots"];
+// 2つArrayを結合
+const produce = [...fruits, ...vegetables]; // ["apples", "bananas", "pears", "corn", "potatoes", "carrots"]
+// 従来だと
+const produce = fruits.concat(vegetables);
+
+// その反対でも使える
+const order = [20.17, 18.67, 1.50, "cheese", "eggs", "milk", "bread"];
+const [total, subtotal, tax, ...items] = order;
+console.log(total, subtotal, tax, items);  // 20.17 18.67 1.5 ["cheese", "eggs", "milk", "bread"]
+
+// ...は引数の数が変わるfunctionで使える
+sum(1, 2);
+sum(10, 36, 7, 84, 90, 110);
+sum(-23, 3000, 575000);
+
+function sum(...nums) {
+  let total = 0;
+  for(const num of nums) {
+    total += num;
+  }
+  return total;
+}
+
+/***** Class ES6 *****/
+// 従来の定義
+var Car = function(loc) {
+    var obj = Object.create(Car.methods);
+    obj.loc = loc;
+    return obj;
+};
+
+Car.methods = {
+    move : function() {
+        this.loc++;
+    }
+};
+
+var car1 = Car(1);
+car1.move();
+var car2 = Car(9);
+car2.move();
+
+// https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Basics
+// ES6は、classの中でconstructor functionとmethod一緒に定義できる
+class Plane {
+  constructor(numEngines) {
+    this.numEngines = numEngines;
+    this.enginesActive = false;
+  }
+
+  //staticをつけることで、static methodとして定義できる
+  startEngines() { 
+    console.log('starting engines…');
+    this.enginesActive = true;
+  }
+}
+
+typeof Plane; // function
+
+// super must be called before this
+// In a subclass constructor function, before this can be used, 
+// a call to the super class must be made.
+
+class Apple {}
+class GrannySmith extends Apple {
+  constructor(tartnessLevel, energy) {
+    this.tartnessLevel = tartnessLevel; // `this` before `super` will throw an error!
+    super(energy);
+  }
+}
+
+/***** JS DOM *****/
+// get element, ElementはNodeの１種類
+document.getElementById('footer');
+document.getElementsByClassName('brand-color');
+document.getElementsByTagName('p');
+
+// querySelector
+document.querySelector('#header');     // return one element
+document.querySelectorAll('.header');  // return a list of elements, a NodeList
+elem.querySelector('input[name="id"]') // name
+// *=	部分一致; ^=	前方一致; $=	後方一致	;!=	否定
+
+// style
+elem.style.display = "none" // block...
+$div.hide(); // jquery
+$div.show();
+
+// sets or returns the HTML content inside the selected element (i.e. between the tags) as string
+elem.innerHTML  
+// represents the HTML element itself, as well as its children.
+elem.outerHTML
+// just text content
+elem.textContent
+$(elem).text() // jquery
+// get the visible text of the element. If CSS is used to hide any text inside that element, 
+// innerText will not return that text, while textContent will return it. 
+// innerText will also honor changes to things like capitalization.
+elem.innerText
+
+// createElement is a method on the document object
+document.createElement('span'); 
+
+// to use the .appendChild() method, it needs to be called on another element, NOT the document object!
+
+.insertAdjacentHTML()
+.removeChild()
+.remove()
+
+// might return whitespace (if there is any) to preserve the formatting of the underlying HTML source code.
+.firstChild 
+.firstElementChild
+.parentElement
+
+// delete mainHeading self
+mainHeading.parentElement.removeChild(mainHeading); 
+// same as above
+mainHeading.remove();  
+
+// only one
+mainHeading.style.color = 'red'; 
+mainHeading.style.cssText = 'color: blue; background-color: orange; font-size: 3.5em';
+mainHeading.setAttribute('style', 'color: blue; background-color: orange; font-size: 3.5em;');
+
+// returns a space-separated string of the classes
+.className 
+// returns a live DOMTokenList collection of the class attributes of the element. method付いている
+.classList
+
+
+/***** classList *****/
+const div = document.createElement('div');
+div.className = 'foo';
+
+// 最初の状態: <div class="foo"></div>
+console.log(div.outerHTML);
+
+// classList API を用いてクラスを除去、追加
+div.classList.remove("foo");
+div.classList.add("anotherclass");
+
+
+/***** File API *****/
+// <input type="file" id="input" multiple>
+// Accessing the first selected file
+const selectedFile = document.getElementById('input').files[0];
+selectedFile.name
+selectedFile.size
+selectedFile.type
+
+
+/***** AJAX *****/
+// ajaxSetupした内容をいったん無効化
+$.ajaxSetup({
+  headers: {
+      'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+  }
+});
+delete $.ajaxSettings.headers["X-CSRF-TOKEN"]; 
+doAjax();
+$.ajaxSettings.headers["X-CSRF-TOKEN"] = $('meta[name="csrf-token"]').attr('content');
+
+
+/**
  * file upload html(bootstarp)
  * file name表示
  * file type制限
