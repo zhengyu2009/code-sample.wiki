@@ -1,0 +1,79 @@
+<pre><code>
+/**
+ * file upload html(bootstarp)
+ * file name表示
+ * file type制限
+ */
+
+<div class="form-group">
+    <label class="control-label">
+        upload file
+    </label>
+    <div class="input-group">
+        <input id="file-name" name="file-name" type="text" class="form-control" readonly="">
+        <label class="input-group-btn">
+            <span class="btn btn-primary">
+                参照<input id="file" name="file" type="file" accept=".txt,.csv" style="display:none">
+            </span>
+        </label>
+    </div>
+</div>
+
+<script>
+    $('input[id=file]').change(function() {
+        $('#file-name').val($(this).val().replace("C:\\fakepath\\", ""));
+    });
+</script>
+
+
+/*****ajaxでform submit(upload fileあり)*****/
+<script>
+    formData = new FormData($('#formId').get(0));
+    $.ajax({
+        url: "{{ url('/api/endpoint') }}",
+        method: 'POST',
+        data: formData,
+        processData: false, // fileある場合、必ずfalse
+        contentType: false  // fileある場合、必ずfalse
+    }).done(function(data, textStatus, jqXHR){
+        //
+    }).fail(function(jqXHR, textStatus, errorThrown){
+        // laravel ajax Validationエラー
+        if (jqXHR.status == 422) {
+        }
+    });
+</script>
+
+/*****ajax submit前にhtml5 validation*****/
+formはそのまま、jquery on('submit')使用すれば、html5 validationが効く
+<script>
+    $('#form').on('submit', function(e) {
+        e.preventDefault();
+        //
+    })
+</script>
+
+/*****一覧から削除*****/
+<script>
+    $(function() {
+        $('#table').on('click', '.js-delete', function(e) {
+            id = e.currentTarget.dataset.id;
+            document.getElementById('delete-form').action = "/admin/master/lists/" + id;
+            $('#delete-modal').modal('show');
+        });
+    })
+</script>
+
+<script>
+    // 数字入力欄にカンマ表示
+    $('#app').on('blur', '.comma-separated-number', (e) => {
+        elem = e.currentTarget;
+        elem.value = Number(elem.value.replace(/,/g, '')).toLocaleString();
+    });
+    // 数字入力欄にカンマ非表示
+    $('#app').on('focus', '.comma-separated-number', (e) => {
+        elem = e.currentTarget;
+        elem.value = elem.value.replace(/,/g, '');
+    });
+</script>
+</code></pre>
