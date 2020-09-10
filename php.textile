@@ -1,4 +1,11 @@
 <pre><code>
+/**
+ * 文字列
+ * Array
+ * 日時
+ * CSVコード変換
+*/
+
 /***** 文字列 *****/
 // Spread operator
 function f($req, $opt = null, ...$params) {
@@ -40,7 +47,7 @@ $trans = $rows ? call_user_func_array('array_map', array_merge(array(null), $row
 // Carbon format変更
 \Carbon\Carbon::parse($holiday->updated_at)->format('Y/m/d H:i:s');
 
-/*****CSV コード変換 *****/
+/***** CSVコード変換 *****/
 $fp = fopen(...);
 while ($row = fgetcsv($fp)) {
     // Excel対策
