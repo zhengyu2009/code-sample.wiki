@@ -26,7 +26,10 @@
 </script>
 
 
-/*****ajaxでform submit(upload fileあり)*****/
+/**
+ * ajaxでform submit(upload fileあり)
+ */
+
 <script>
     formData = new FormData($('#formId').get(0));
     $.ajax({
@@ -44,25 +47,36 @@
     });
 </script>
 
-/*****ajax submit前にhtml5 validation*****/
-formはそのまま、jquery on('submit')使用すれば、html5 validationが効く
+/**
+ * ajax submit前にhtml5 validation
+ */
+
+// formはそのまま、jquery on('submit')使用すれば、html5 validationが効く
 <script>
     $('#form').on('submit', function(e) {
         e.preventDefault();
-        //
+        // $.ajax...
     })
 </script>
 
-/*****一覧から削除*****/
+/**
+ * ajaxによる一覧から削除（確認modal起動）
+ */
+
 <script>
     $(function() {
         $('#table').on('click', '.js-delete', function(e) {
-            id = e.currentTarget.dataset.id;
+            id = e.currentTarget.dataset.id; // data-id事前設定
             document.getElementById('delete-form').action = "/admin/master/lists/" + id;
             $('#delete-modal').modal('show');
         });
     })
 </script>
+
+/**
+ * 数字入力欄でカンマ区切り表示
+ * 編集の場合カンマ非表示
+ */
 
 <script>
     // 数字入力欄にカンマ表示
