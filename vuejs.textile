@@ -20,6 +20,7 @@ var app = new Vue({
 // two-way data binding: v-model
 <input type="text" v-model="message" v-on:keyup.enter="items.push(message)">
 app.$data.message = "some message";
+
 <ul>
     <li v-for="item in items">{{ item }}</li>
 </ul>
@@ -35,7 +36,7 @@ app.$data.items.push('30 ccc');
 
 v-on --> @  v-bind: --> :
 
-v-bind "couple any HTML attribute to data"
+// v-bind "couple any HTML attribute to data"
 <a v-bind:href="message">some link</a>
 <button v-bind:disabled="items.length === 0"></button>
 
@@ -48,6 +49,7 @@ items: [
 
 <li v-for="item in items">{{ item }}</li>
 <li v-for="item in items" v-text="item"></li>
+
 // class binding
 // Object syntax if item.purchased is true class="classA"
 <li v-for="item in items" :class="{classA: item.purchased}">
@@ -81,6 +83,7 @@ Vue.component('componentA', {
         }
     }
 })
+
 // pass "hello" to props message
 <componentA message="hello"></componentA>
 
