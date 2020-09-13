@@ -84,6 +84,29 @@ Vue.component('componentA', {
     }
 })
 
+// Single File Components
+// Hello.vue
+<template>
+  <p>{{ greeting }} World!</p>
+  <other-component></other-component>
+</template>
+<script>
+import OtherComponent from './OtherComponent'
+export default {
+  data () {
+    return {
+      greeting: 'Hello'
+    }
+  },
+  components: {
+    OtherComponent
+  }
+}
+</script>
+<style scoped>
+...
+</style>
+
 // pass "hello" to props message
 <componentA message="hello"></componentA>
 
