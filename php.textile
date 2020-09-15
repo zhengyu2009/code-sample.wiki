@@ -18,6 +18,12 @@ function f($req, $opt = null, ...$params) {
 preg_replace('/^([1-9]\d*)cm$/', '$1', '100cm');
 
 /***** Array *****/
+// 連想配列作成
+$ar = array('key1' => 'value1');
+$ar = array_merge($ar, array('key2', 'value2');
+$ar = $ar + array('key3' => 'value3');
+$ar['key4'] = 'value4';
+
 // Array
 in_array("value", $array);
 
