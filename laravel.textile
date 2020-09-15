@@ -495,6 +495,9 @@ $model = App\Flight::where('legs', '>', 100)->firstOrFail();
 /* If the exception is not caught, a 404 HTTP response is automatically sent back to the user. 
 It is not necessary to write explicit checks to return 404 responses when using these methods */
 
+// with関数を用いて子テーブルから一覧を取得する
+$order = Order::with('items')->findOrFail($id);
+
 /* Retrieving Aggregates
 You may also use the count, sum, max, and other aggregate methods provided by the query builder. 
 These methods return the appropriate scalar value instead of a full model instance */
