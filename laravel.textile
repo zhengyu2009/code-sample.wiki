@@ -677,6 +677,7 @@ This attribute contains a model representing the intermediate table, and may be 
 // Filtering Relationships Via Intermediate Table Columns
 return $this->belongsToMany('App\Role')->wherePivot('approved', 1);
 return $this->belongsToMany('App\Role')->wherePivotIn('priority', [1, 2]);
+
 // Inserting & Updating Related Models
 // setting the post_id attribute on the Comment
 $comment = new App\Comment(['message' => 'A new comment.']);
