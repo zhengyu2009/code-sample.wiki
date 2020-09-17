@@ -5,6 +5,7 @@
  * Array
  * 二次配列
  * For in JS
+ * Arrow Function
  * Class ES6
  * JS DOM
  * classList
@@ -181,6 +182,28 @@ function sum(...nums) {
   }
   return total;
 }
+
+/***** Arrow Function *****/
+const upperizedNames = ['Farrin', 'Kagure', 'Asser'].map(function(name) {
+  return name.toUpperCase();
+});
+
+const upperizedNames = ['Farrin', 'Kagure', 'Asser'].map(
+  name => name.toUpperCase()
+);
+
+// Regular functions can be either function declarations or function expressions, 
+// however arrow functions are always expressions. 
+// if there are two or more items in the parameter list, or if there are zero items in the list, then you need to wrap the list in parentheses:
+const sayHi = () => console.log('Hello Udacity Student!');
+sayHi();
+
+const orderIceCream = (flavor, cone) => console.log(`Here's your ${flavor} ice cream in a ${cone} cone.`);
+orderIceCream('chocolate', 'waffle');
+
+// With regular functions, the value of this is set based on how the function is called. 
+// With arrow functions, the value of this is based on the function's surrounding context. 
+// In other words, the value of this inside an arrow function is the same as the value of this outside the function.
 
 /***** Class ES6 *****/
 // 従来の定義
