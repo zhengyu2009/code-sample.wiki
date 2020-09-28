@@ -14,6 +14,9 @@ function f($req, $opt = null, ...$params) {
            $req, $opt, count($params));
 }
 
+// 文字置換
+str_replace('もと', '置換', '対象文字列');
+
 // 文字削除：パターンマッチし、replace 100cm->100
 preg_replace('/^([1-9]\d*)cm$/', '$1', '100cm');
 
