@@ -1,1 +1,31 @@
-cat /etc/redhat-release
+Apache/PHP/Mysql
+
+// OSバージョン確認
+#cat /etc/redhat-release
+
+// packages update
+#yum update
+
+// install Apache
+#yum -y install httpd
+// Apache起動
+#systemctl start httpd
+// Apache起動済み確認
+http://yourVpsIpAddress
+// Apache自動起動
+systemctl enable httpd
+// 自動起動設定の確認
+#systemctl list-unit-files -t service
+
+// install php7.3
+#yum -y install http://rpms.famillecollet.com/enterprise/remi-release-7.rpm
+#yum-config-manager --disable remi-php54
+#yum-config-manager --enable remi-php73
+#yum -y install --enablerepo=epel,remi,remi-php73 php php-devel php-mbstring php-pdo php-gd php-xml php-mcrypt php-zip php-common-5.4.16-46.el7.x86_64 php-mysql
+// php version確認
+#php -v
+
+// yumレポジトリ追加
+#rpm -ivh http://dev.mysql.com/get/mysql57-community-release-el7-8.noarch.rpm
+// install mysql
+#yum install --enablerepo=mysql57-community mysql-community-server
