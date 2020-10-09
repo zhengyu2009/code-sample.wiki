@@ -1,4 +1,4 @@
-Apache/PHP/Mysql
+Apache/PHP/Mysql/composer
 
 // OSバージョン確認
 #cat /etc/redhat-release
@@ -29,3 +29,30 @@ systemctl enable httpd
 #rpm -ivh http://dev.mysql.com/get/mysql57-community-release-el7-8.noarch.rpm
 // install mysql
 #yum install --enablerepo=mysql57-community mysql-community-server
+// バージョン確認
+#mysqld --version
+// mysql起動
+systemctl start mysqld.service
+// 自動起動
+systemctl enable mysqld.service
+// 自動起動設定の確認
+#systemctl list-unit-files -t service
+// MySQL初期パスワードを確認
+#cat /var/log/mysqld.log | grep password
+// セキュリティ設定
+#mysql_secure_installation
+// 新しいPWを設定、すべてYesで
+
+// install composer
+#curl -sS https://getcomposer.org/installer | php
+#mv composer.phar /usr/local/bin/composer
+
+// git clone project
+git clone -b branchname remote_git
+
+// Apache conf設定
+#vi /etc/httpd/conf/httpd.conf
+追加：LoadModule rewrite_module modules/mod_rewrite.so
+変更：DocumentRoot "/var/www/html/mySite/public"
+変更：AllowOverride All
+index.php追加：DirectoryIndex index.html index.php
