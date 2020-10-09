@@ -24,6 +24,9 @@ systemctl enable httpd
 #yum -y install --enablerepo=epel,remi,remi-php73 php php-devel php-mbstring php-pdo php-gd php-xml php-mcrypt php-zip php-common-5.4.16-46.el7.x86_64 php-mysql
 // php version確認
 #php -v
+// php実行メモリ上限変更
+#vi /etc/php.ini
+変更：memory_limit = 4096M
 
 // yumレポジトリ追加
 #rpm -ivh http://dev.mysql.com/get/mysql57-community-release-el7-8.noarch.rpm
@@ -39,9 +42,12 @@ systemctl enable mysqld.service
 #systemctl list-unit-files -t service
 // MySQL初期パスワードを確認
 #cat /var/log/mysqld.log | grep password
-// セキュリティ設定
+// セキュリティ設定: 新しいPWを設定、すべてYesで
 #mysql_secure_installation
-// 新しいPWを設定、すべてYesで
+// project用DB作成
+CREATE DATABASE myDb;
+// DBのuser,pw設定
+GRANT ALL PRIVILEGES ON myDb.* TO username@'localhost' IDENTIFIED BY 'password';
 
 // install composer
 #curl -sS https://getcomposer.org/installer | php
@@ -56,3 +62,15 @@ git clone -b branchname remote_git
 変更：DocumentRoot "/var/www/html/mySite/public"
 変更：AllowOverride All
 index.php追加：DirectoryIndex index.html index.php
+
+// php package install
+#composer install
+
+// cloneしたlaravel projectの設定
+#cp .env.example .env
+#php artisan key:generate
+#vi .env
+変更：mysqlの接続情報
+
+// laravelマイグレーション
+php artisan migrate --seed
