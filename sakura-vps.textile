@@ -74,3 +74,6 @@ index.php追加：DirectoryIndex index.html index.php
 
 // laravelマイグレーション
 php artisan migrate --seed
+// create the symbolic link
+php artisan storage:link
+
