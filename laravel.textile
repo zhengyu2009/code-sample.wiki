@@ -343,6 +343,25 @@ $request->session()->keep(['username', 'email']);
 4) After the session cookie is received, the application will retrieve the session data based on the session ID, 
 5) note that the authentication information has been stored in the session, and will consider the user as "authenticated".
 
+// access the authenticated user
+use Illuminate\Support\Facades\Auth;
+// Get the currently authenticated user...
+$user = Auth::user();
+// Get the currently authenticated user's ID...
+$id = Auth::id();
+
+// returns an instance of the authenticated user
+$request->user()
+
+// loginかどうか
+if (Auth::check()) {
+    // The user is logged in...
+}
+// determine if the user was authenticated using the "remember me" cookie
+if (Auth::viaRemember()) {
+    //
+}
+
 /***** Validation *****/
 $validatedData = $request->validate([
     'title' => ['required', 'unique:posts', 'max:255'],
