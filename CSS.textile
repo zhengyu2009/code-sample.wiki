@@ -1,0 +1,40 @@
+Flex(https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
+Flexbox layout is most appropriate to the components of an application, and small-scale layouts.
+The main idea behind the flex layout is to give the container the ability to alter its items’ width/height (and order) to best fill the available space.
+Flexbox is (aside from optional wrapping) a single-direction layout concept. 
+
+flex container
+By default, flex items will all try to fit onto one line. 
+.container {
+  flex-wrap: nowrap | wrap | wrap-reverse;
+}
+nowrap (default): all flex items will be on one line
+wrap: flex items will wrap onto multiple lines, from top to bottom.
+wrap-reverse: flex items will wrap onto multiple lines from bottom to top.
+
+justify-content:
+distribute extra free space leftover when either all the flex items on a line are inflexible, or are flexible but have reached their maximum size. 
+
+align-items:
+This defines the default behavior for how flex items are laid out along the cross axis on the current line.
+
+align-content:
+This aligns a flex container’s lines within when there is extra space in the cross-axis.
+Note: This property only takes effect on multi-line flexible containers, where flex-flow is set to either wrap or wrap-reverse).
+
+flex items
+flex-grow:
+This defines the ability for a flex item to grow if necessary. 
+
+flex-shrink:
+This defines the ability for a flex item to shrink if necessary.
+
+flex-basis:
+
+flex:
+This is the shorthand for flex-grow, flex-shrink and flex-basis combined. 
+The second and third parameters (flex-shrink and flex-basis) are optional. The default is 0 1 auto
+It is recommended that you use this shorthand property rather than set the individual properties. 
+
+align-self:
+This allows the default alignment (or the one specified by align-items) to be overridden for individual flex items.
