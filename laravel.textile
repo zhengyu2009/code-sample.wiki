@@ -1114,6 +1114,21 @@ You may combine loops and includes into one line with Blade's @each directive:
     Monthly Revenue: {{ $metrics->monthlyRevenue() }}.
 </div>
 
+laravel7以降、componentへ変数を渡す方法
+1)slot
+<x-slot name="header">
+    // $headerの内容
+</x-slot>
+2)dependency injection
+// component's class
+public $header;
+public function __construct($header)
+{
+    $this->header = $header;
+}
+// using component
+<x-app-layout header="$headerの内容">
+</x-app-layout>
 
 /***** Mail *****/
 php artisan make:mail OrderShipped'
