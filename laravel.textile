@@ -1160,5 +1160,9 @@ php artisan event:generate
 This command will generate any events or listeners that are listed in your EventServiceProvider. 
 Events and listeners that already exist will be left untouched
 
+An event class is a data container which holds the information related to the event.
+event class can contain no logic.
+
+Event listeners receive the event instance in their handle method. 
 </code></pre>
 
