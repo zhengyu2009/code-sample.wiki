@@ -15,6 +15,7 @@
  * File Storage
  * Blade
  * Mail
+ * Event
  */
 
 /***** Routing *****/
@@ -1143,4 +1144,21 @@ Mail::to($request->user())
     ->cc($moreUsers)
     ->bcc($evenMoreUsers)
     ->send(new OrderShipped($order));
+
+/***** Event *****/
+Laravel's events provide a simple observer implementation, 
+allowing you to subscribe and listen for various events that occur in your application. 
+Event classes are typically stored in the app/Events directory, 
+while their listeners are stored in app/Listeners. 
+Events serve as a great way to decouple various aspects of your application, 
+since a single event can have multiple listeners that do not depend on each other.
+
+The EventServiceProvider included with your Laravel application 
+provides a convenient place to register all of your application's event listeners. 
+
+php artisan event:generate
+This command will generate any events or listeners that are listed in your EventServiceProvider. 
+Events and listeners that already exist will be left untouched
+
 </code></pre>
+
