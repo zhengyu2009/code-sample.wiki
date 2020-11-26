@@ -228,6 +228,7 @@ $url = $request->url();
 $url = $request->fullUrl();
 
 // method
+$method = $request->method();
 if ($request->isMethod('post')) {
     //
 }
