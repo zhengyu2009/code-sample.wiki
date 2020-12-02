@@ -1186,5 +1186,14 @@ $this->app->singleton('HelpSpot\API', function ($app) {
 // bind an existing object instance into the container 
 $api = new \HelpSpot\API(new HttpClient);
 $this->app->instance('HelpSpot\API', $api);
+
+$this->app->bind(
+    'App\Contracts\EventPusher',
+    'App\Services\RedisEventPusher'
+);
+This statement tells the container that it should inject the RedisEventPusher 
+when a class needs an implementation of EventPusher. 
+Now we can type-hint the EventPusher interface in a constructor, 
+or any other location where dependencies are injected by the service container.
 </code></pre>
 
