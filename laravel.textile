@@ -815,6 +815,11 @@ $users = DB::table('users')->where([
 ->where('votes', '>', 100)
 ->orWhere('name', 'John')
 
+// and where中の or where
+$query->where(function($query) use($orQuery) {
+    $query->orWhere('column', $orQuery);
+});
+
 // whereNotXxxx/orWhereXxxx
 ->whereBetween('votes', [1, 100])
 ->whereIn('id', [1, 2, 3])
