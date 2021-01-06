@@ -1,2 +1,4 @@
+<pre><code>
 class
 object
+</pre></code>
