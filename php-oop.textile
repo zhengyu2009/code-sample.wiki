@@ -1,4 +1,14 @@
 <pre><code>
 class
+model class
+service class
+service container
+
+abstract class
+interface
+
+namespace
+autoload
+
 object
 </pre></code>
