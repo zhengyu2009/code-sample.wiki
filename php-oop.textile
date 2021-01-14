@@ -11,4 +11,8 @@ namespace
 autoload
 
 object
+
+function pass array時　copy
+         pass object時 reference
+         pass &$var時  reference
 </pre></code>
