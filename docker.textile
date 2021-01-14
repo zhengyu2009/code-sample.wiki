@@ -1,0 +1,41 @@
+<pre><code>
+// dockerについて情報
+docker info
+
+// image一覧
+docker images
+
+// Dockerコンテナ情報
+docker ps -a
+docker container ls --all
+
+// コンテナ削除
+docker rm <コンテナ名>
+  or
+docker rm <CONTAINER ID>
+
+// image削除
+docker rmi <imageName>
+  or
+docker rmi <imageId>
+
+// コンテナを起動
+docker run -d --name nginx-container -p 8181:80 nginx
+-p 8181:80 は、ポートフォワード host側8181、コンテナ側80。localhost:8181にアクセス
+
+// コンテナ停止
+// docker stop
+
+// log
+docker container log <containerName>
+docker ps
+
+// You can also use the following command if you want to see only this project containers:
+docker-compose ps
+
+docker-compose up -d nginx mysql phpmyadmin
+
+docker exec -it laradock_workspace_1 bash
+
+docker-compose stop
+</code></pre>
