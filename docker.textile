@@ -28,7 +28,6 @@ docker run -d --name nginx-container -p 8181:80 nginx
 
 // log
 docker container log <containerName>
-docker ps
 
 // You can also use the following command if you want to see only this project containers:
 docker-compose ps
