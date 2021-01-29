@@ -64,6 +64,9 @@ if(array.length) {
 
 }
 
+// objectのarray, あるkeyで検索
+arr.find(x => x.id == 1) // [{id: 1, value: 'aaa'}, {id:2, value: 'bbb'}]なら　{id: 1, value: 'aaa'}
+
 // get keys of 連想配列(object)
 Object.keys(validationErrors)
 
