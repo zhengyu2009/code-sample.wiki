@@ -17,6 +17,7 @@
  * Mail
  * Notification
  * Event
+ * Queue
  * Service Container
  */
 
@@ -1158,7 +1159,17 @@ public function build()
 Mail::to($request->user())
     ->cc($moreUsers)
     ->bcc($evenMoreUsers)
-    ->send(new OrderShipped($order));
+    ->send(new OrderShipped($order)); // or queue by ->queue(new OrderShipped($order))
+
+// specify the connection and queue name for the message
+$message = (new OrderShipped($order))
+                ->onConnection('sqs')
+                ->onQueue('emails');
+
+Mail::to($request->user())
+    ->cc($moreUsers)
+    ->bcc($evenMoreUsers)
+    ->queue($message);
 
 /***** Notification *****/
 php artisan make:notification InvoicePaid
@@ -1182,6 +1193,9 @@ An event class is a data container which holds the information related to the ev
 event class can contain no logic.
 
 Event listeners receive the event instance in their handle method.
+
+/***** Queue *****/
+
 
 /***** Service Container *****/
 // access to the container in service provider
