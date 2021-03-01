@@ -10,6 +10,7 @@
  * JS DOM
  * classList
  * File API
+ * Local storage
  * AJAX
  */
 
@@ -334,6 +335,19 @@ const selectedFile = document.getElementById('input').files[0];
 selectedFile.name
 selectedFile.size
 selectedFile.type
+
+/***** Local Storage*****/
+localStorage is similar to sessionStorage, except that while data stored in localStorage has no expiration time, 
+data stored in sessionStorage gets cleared when the page session ends — that is, when the page is closed.
+
+data stored by a script on a site accessed with HTTP (e.g., http://example.com) is put in a different localStorage object from the same site accessed with HTTPS (e.g., https://example.com).
+
+The keys and the values are always in the UTF-16 DOMString format, which uses two bytes per character.
+
+localStorage.setItem('myCat', 'Tom');
+const cat = localStorage.getItem('myCat');
+localStorage.removeItem('myCat');
+localStorage.clear();
 
 
 /***** AJAX *****/
