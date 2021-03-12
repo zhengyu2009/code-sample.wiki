@@ -23,6 +23,18 @@ str.replace('対象文字','置換する文字');
 // すべての対象文字「,」を置換する
 elem.value = elem.value.replace(/,/g, '');
 
+// 日時フォーマット変換用
+function formatDate (date, format) 
+{
+    format = format.replace(/Y/g, date.getFullYear());
+    format = format.replace(/m/g, ('0' + (date.getMonth() + 1)).slice(-2));
+    format = format.replace(/d/g, ('0' + date.getDate()).slice(-2));
+    format = format.replace(/H/g, ('0' + date.getHours()).slice(-2));
+    format = format.replace(/i/g, ('0' + date.getMinutes()).slice(-2));
+    format = format.replace(/s/g, ('0' + date.getSeconds()).slice(-2));
+    return format;
+}
+
 // es6
 let message = `${student.name} please see ${teacher.name} in ${teacher.room} to pick up your report card.`;
 
