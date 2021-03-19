@@ -21,6 +21,10 @@
  * Service Container
  */
 
+※blade debugには下記をbladeに挿入
+<?php xdebug_break(); ?>
+
+
 /***** Routing *****/
 /* The routes/web.php file defines routes that are for your web interface. 
 These routes are assigned the web middleware group, which provides features 
