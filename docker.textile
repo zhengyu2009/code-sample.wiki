@@ -2,6 +2,9 @@
 // dockerについて情報
 docker info
 
+// docker image取得
+docker pull mysql:5.7
+
 // image一覧
 docker images
 
