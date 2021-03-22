@@ -40,4 +40,14 @@ docker-compose up -d nginx mysql phpmyadmin
 docker exec -it laradock_workspace_1 bash
 
 docker-compose stop
+
+// docker mysql localでlaravel使う
+docker pull mysql:5.7
+docker run --name dockermysql -e MYSQL_ROOT_PASSWORD=root -p 13306:3306 -d mysql:5.7
+
+DB_HOST=localhost
+DB_PORT=13306
+DB_DATABASE=dbname
+DB_USERNAME=root
+DB_PASSWORD=root
 </code></pre>
