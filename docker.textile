@@ -38,6 +38,8 @@ docker-compose ps
 docker-compose up -d nginx mysql phpmyadmin
 
 docker exec -it laradock_workspace_1 bash
+// root userとして
+docker exec -it --user root {コンテナ名} /bin/bash
 
 docker-compose stop
 
