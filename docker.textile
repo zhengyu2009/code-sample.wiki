@@ -47,6 +47,9 @@ docker-compose stop
 docker pull mysql:5.7
 docker run --name dockermysql -e MYSQL_ROOT_PASSWORD=root -p 13306:3306 -d mysql:5.7
 
+// UID:GID指定
+-u=1000:1000
+
 DB_HOST=localhost
 DB_PORT=13306
 DB_DATABASE=dbname
