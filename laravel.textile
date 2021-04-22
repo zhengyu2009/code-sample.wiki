@@ -424,7 +424,7 @@ $validator = Validator::make($request->all(), [
 if ($validator->fails()) {
     return redirect('post/create')
                 ->withErrors($validator)
-                ->withInput();
+                ->withInput();  // old('input_name')で値を取得
 }
 
 // validated inputを取得
