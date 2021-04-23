@@ -1152,6 +1152,8 @@ public function __construct($header)
 </x-app-layout>
 
 /***** Mail *****/
+each type of email sent by your application is represented as a "mailable" class. These classes are stored in the app/Mail directory.
+
 php artisan make:mail OrderShipped
 public function build()
 {
