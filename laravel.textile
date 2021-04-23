@@ -347,8 +347,10 @@ $request->session()->keep(['username', 'email']);
 
 /***** Authentication *****/
 1) When using a web browser, a user will provide their username and password via a login form. 
-2) If these credentials are correct, the application will store information about the authenticated user in the user's session. 
-3) A cookie issued to the browser contains the session ID so that subsequent requests to the application can associate the user with the correct session.
+2) If these credentials are correct, the application will store information about the authenticated 
+user in the user's session. 
+3) A cookie issued to the browser contains the session ID so that subsequent requests to the application 
+can associate the user with the correct session.
 4) After the session cookie is received, the application will retrieve the session data based on the session ID, 
 5) note that the authentication information has been stored in the session, and will consider the user as "authenticated".
 
