@@ -1,0 +1,1 @@
+target="_blank"は　rel="noopener noreferrer"　をつける
