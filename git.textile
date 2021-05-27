@@ -23,6 +23,11 @@ git config --global color.ui auto
 # displays the original state in a conflict
 git config --global merge.conflictstyle diff3
 
+日本語文字化け対応
+git config --global core.pager "LESSCHARSET=utf-8 less"
+あるいはshellで設定
+export GIT_PAGER="LESSCHARSET=utf-8 less"
+
 git init
 or git clone https://github.com/project-name your-project-name
 
@@ -58,6 +63,9 @@ The git diff command can be used to see changes that have been made but haven't 
 
 --name-only
 変更あるファイル名のみ表示
+
+特定ファイル比較
+git diff master develop -- ファイルパス
 
 .gitignore
 Globbing lets you use special characters to match patterns/characters. In the .gitignore file, you can use the following:
