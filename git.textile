@@ -53,6 +53,12 @@ Each commit should make a change to just one aspect of the project. Conversely, 
 git diff
 The git diff command can be used to see changes that have been made but haven't been committed, yet.
 
+--shortstat
+43 files changed, 1654 insertions(+), 954 deletions(-)
+
+--name-only
+変更あるファイル名のみ表示
+
 .gitignore
 Globbing lets you use special characters to match patterns/characters. In the .gitignore file, you can use the following:
 
