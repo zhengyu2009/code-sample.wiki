@@ -1,0 +1,30 @@
+<pre></code>
+comments between logical sections using ||
+/* || General styles */
+...
+
+/* || Typography */
+...
+
+/* || Header and Main Navigation */
+
+Create logical sections
+
+1)common styling for 
+body
+p
+h1, h2, h3, h4, h5
+ul and ol
+The table properties
+Links
+
+2)utility classes
+3)sidewide
+header, navigation styling, and so on
+4)specific things
+
+BEM
+https://css-tricks.com/bem-101/
+
+
+</code></pre>
