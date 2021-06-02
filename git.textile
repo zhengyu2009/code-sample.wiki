@@ -53,7 +53,8 @@ move files from the Working Directory to the Staging Index
 move modified files to the Staging Index
 
 The goal is that each commit has a single focus. Each commit should record a single-unit change. 
-Each commit should make a change to just one aspect of the project. Conversely, a commit shouldn't include unrelated changes
+Each commit should make a change to just one aspect of the project. Conversely, a commit shouldn't 
+include unrelated changes
 
 git diff
 The git diff command can be used to see changes that have been made but haven't been committed, yet.
