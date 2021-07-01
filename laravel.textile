@@ -31,6 +31,9 @@ These routes are assigned the web middleware group, which provides features
 like session state and CSRF protection. The routes in routes/api.php are 
 stateless and are assigned the api middleware group.*/
 
+use App\Http\Controllers\UserController;
+Route::get('/user', [UserController::class, 'index']);
+
 /* register a route that responds to multiple HTTP verbs. You may do so using the match method. 
 Or, you may even register a route that responds to all HTTP verbs using the any method*/
 
