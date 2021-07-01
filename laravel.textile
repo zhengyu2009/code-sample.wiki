@@ -101,6 +101,8 @@ Route::get('user/{id}', function ($id) {
 Route::get('user/{id}/{name}', function ($id, $name) {
     //
 })->where(['id' => '[0-9]+', 'name' => '[a-z]+']);
+// ->whereNumber('id')->whereAlpha('name');
+// ->whereAlphaNumeric  ->whereUuid
 
 /* Encoded Forward Slashes
 The Laravel routing component allows all characters except /. 
