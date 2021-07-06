@@ -1,4 +1,9 @@
 <pre><code>
+/***** サーバー側コード更新 *****/
+git ftech
+git diff master origin/master --name-only
+git pull
+
 /***** Remote *****/
 remote(github)すでにある、localでもgit initで作った。remoteとlocalを連結させるため
 git remote add origin https://github.com/xxx/yyy.git
