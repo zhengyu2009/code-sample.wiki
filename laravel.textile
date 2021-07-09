@@ -6,6 +6,7 @@
  * Response
  * Session
  * Authentication
+ * Authorization
  * Validation
  * Database Migrations
  * Eloquent
@@ -378,6 +379,10 @@ if (Auth::check()) {
 if (Auth::viaRemember()) {
     //
 }
+
+/***** Authorization *****/
+Gates are most applicable to actions which are not related to any model or resource, such as viewing an administrator dashboard. 
+In contrast, policies should be used when you wish to authorize an action for a particular model or resource.
 
 /***** Validation *****/
 $validatedData = $request->validate([
