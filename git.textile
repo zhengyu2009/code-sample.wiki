@@ -4,6 +4,14 @@ git ftech
 git diff master origin/master --name-only
 git pull
 
+強制的更新
+# リモートの最新の状態を取り込む
+git fetch origin master
+
+# リセットする
+git reset --hard origin/master
+
+
 /***** Remote *****/
 remote(github)すでにある、localでもgit initで作った。remoteとlocalを連結させるため
 git remote add origin https://github.com/xxx/yyy.git
