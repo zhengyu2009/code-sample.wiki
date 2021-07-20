@@ -29,7 +29,6 @@
 
 /***** URL Generation *****/
 echo url("/posts/{$post->id}");
-echo route('post.show', ['post' => $post]);
 // http://example.com/posts/1
 
 // Get the current URL without the query string...
