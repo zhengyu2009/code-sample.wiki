@@ -1,5 +1,6 @@
 <pre><code>
 /*
+ * URL Generation
  * Routing
  * Controller
  * Request
@@ -25,6 +26,47 @@
 
 ※blade debugには下記をbladeに挿入
 <?php xdebug_break(); ?>
+
+/***** URL Generation *****/
+echo url("/posts/{$post->id}");
+echo route('post.show', ['post' => $post]);
+// http://example.com/posts/1
+
+// Get the current URL without the query string...
+echo url()->current();
+// Get the current URL including the query string...
+echo url()->full();
+// Get the full URL for the previous request...
+echo url()->previous();
+
+echo route('post.show', ['post' => 1]);
+// http://example.com/post/1
+// Any additional array elements that do not correspond to the route's 
+// definition parameters will be added to the URL's query string:
+echo route('post.show', ['post' => 1, 'search' => 'rocket']);
+// http://example.com/post/1?search=rocket
+
+/* Laravel allows you to easily create "signed" URLs to named routes. 
+These URLs have a "signature" hash appended to the query string which 
+allows Laravel to verify that the URL has not been modified since it was created. */
+
+return URL::signedRoute('unsubscribe', ['user' => 1]);
+// generate a temporary signed route URL that expires after a specified amount of time
+return URL::temporarySignedRoute(
+    'unsubscribe', now()->addMinutes(30), ['user' => 1]
+);
+// Validating Signed Route Requests
+Route::get('/unsubscribe/{user}', function (Request $request) {
+    if (! $request->hasValidSignature()) {
+        abort(401);
+    }
+
+    // ...
+})->name('unsubscribe');
+
+// URLs For Controller Actions
+$url = action([HomeController::class, 'index']);
+$url = action([UserController::class, 'profile'], ['id' => 1]);
 
 
 /***** Routing *****/
