@@ -1,4 +1,8 @@
 <pre><code>
+php8.0 update
+nullsafe operator
+echo $user?->profile()?->name() ?? 'not provided';
+
 /**
  * 文字列
  * Array
