@@ -3,6 +3,10 @@ php8.0 update
 nullsafe operator
 echo $user?->profile()?->name() ?? 'not provided';
 
+match expression
+case文の分かりやすいバージョン
+
+
 /**
  * 文字列
  * Array
