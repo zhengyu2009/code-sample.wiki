@@ -20,6 +20,7 @@
  * Notification
  * Event
  * Queue
+ * Broadcasting
  * Service Container
  * Error
  */
@@ -1261,6 +1262,10 @@ Event listeners receive the event instance in their handle method.
 
 /***** Queue *****/
 
+/***** Broadcasting *****/
+"broadcast" your server-side Laravel events over a WebSocket connection.
+Broadcasting your Laravel events allows you to share the same event names and data 
+between your server-side Laravel application and your client-side JavaScript application.
 
 /***** Service Container *****/
 // access to the container in service provider
