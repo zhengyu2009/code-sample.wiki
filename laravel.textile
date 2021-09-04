@@ -1260,6 +1260,28 @@ event class can contain no logic.
 
 Event listeners receive the event instance in their handle method.
 
+// Register Event
+1) via the EventServiceProvider $listen array <-- Typically
+2) register class or closure based event listeners manually in the boot method of your EventServiceProvider
+3) Instead of registering events and listeners manually in the $listen array of the EventServiceProvider, 
+you can enable automatic event discovery. When event discovery is enabled, Laravel will automatically find 
+and register your events and listeners by scanning your application's Listeners directory. 
+In addition, any explicitly defined events listed in the EventServiceProvider will still be registered.
+When Laravel finds any listener class method that begins with handle, Laravel will register those methods 
+as event listeners for the event that is type-hinted in the method's signature
+Event discovery is disabled by default, but you can enable it by overriding the shouldDiscoverEvents method 
+of your application's EventServiceProvider
+
+public function shouldDiscoverEvents()
+{
+    return true;
+}
+
+// enent helper
+// The event function dispatches the given event to its listeners:
+event(new UserRegistered($user));
+
+
 /***** Queue *****/
 
 /***** Broadcasting *****/
