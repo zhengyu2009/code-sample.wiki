@@ -21,6 +21,7 @@
  * Event
  * Queue
  * Broadcasting
+ * Task Scheduling
  * Service Container
  * Error
  */
@@ -1284,10 +1285,16 @@ event(new UserRegistered($user));
 
 /***** Queue *****/
 
+
 /***** Broadcasting *****/
 "broadcast" your server-side Laravel events over a WebSocket connection.
 Broadcasting your Laravel events allows you to share the same event names and data 
 between your server-side Laravel application and your client-side JavaScript application.
+
+
+/***** Task Scheduling *****/
+
+
 
 /***** Service Container *****/
 // access to the container in service provider
