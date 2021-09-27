@@ -8,3 +8,8 @@ Each User has a cron table, crontabで管理
 /etc/cron.monthly	Between 3:45 AM and 11:30 PM after a month since last execution   
 
  /var/spool/cron/ userごとのfile
+
+スケジュールの設定は数値以外にも「*」（アスタリスク）が設定できます。   
+「*」（アスタリスク）は各項目で設定できる全ての値を設定していることになります。   
+例えば下記の設定では毎分コマンドが実行されます。   
+\* \* \* \* \* [実行コマンド]
