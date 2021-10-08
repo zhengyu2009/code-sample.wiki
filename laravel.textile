@@ -1139,10 +1139,41 @@ Storage::delete(['file.jpg', 'file2.jpg']);
 
 
 /***** Blade *****/
+<!-- resources/views/layouts/app.blade.php -->
+<html>
+    <head>
+        <title>App Name - @yield('title')</title>
+    </head>
+    <body>
+        @section('sidebar')
+            This is the master sidebar.
+        @show
+
+        <div class="container">
+            @yield('content')
+        </div>
+    </body>
+</html>
+
+<!-- resources/views/child.blade.php -->
+@extends('layouts.app')
+
+@section('title', 'Page Title')
+
+@section('sidebar')
+    @parent
+
+    <p>This is appended to the master sidebar.</p>
+@endsection
+
+@section('content')
+    <p>This is my body content.</p>
+@endsection
+
 @extends
 @section
-@show
-@yield
+@show:define and immediately yield the section
+@yield:display the contents of a given section
 @parent
 @component
 @slot
