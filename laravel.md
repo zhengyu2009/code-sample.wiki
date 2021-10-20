@@ -1,4 +1,3 @@
-<pre><code>
 /*
  * URL Generation
  * Routing
@@ -30,7 +29,7 @@
 ※blade debugには下記をbladeに挿入
 <?php xdebug_break(); ?>
 
-/***** URL Generation *****/
+## URL Generation
 echo url("/posts/{$post->id}");
 // http://example.com/posts/1
 
@@ -71,7 +70,7 @@ $url = action([HomeController::class, 'index']);
 $url = action([UserController::class, 'profile'], ['id' => 1]);
 
 
-/***** Routing *****/
+## Routing
 /* The routes/web.php file defines routes that are for your web interface. 
 These routes are assigned the web middleware group, which provides features 
 like session state and CSRF protection. The routes in routes/api.php are 
@@ -1265,10 +1264,15 @@ Mail::to($request->user())
     ->bcc($evenMoreUsers)
     ->queue($message);
 
-/***** Notification *****/
+## Notification
 php artisan make:notification InvoicePaid
+Notifications may be sent in two ways: using the notify method of the Notifiable trait or using the Notification facade. 
+The Notifiable trait is included on your application's App\Models\User model by default
 
-/***** Event *****/
+use Illuminate\Support\Facades\Notification;
+Notification::send($users, new InvoicePaid($invoice));
+
+## Event
 Laravel's events provide a simple observer implementation, 
 allowing you to subscribe and listen for various events that occur in your application. 
 Event classes are typically stored in the app/Events directory, 
@@ -1314,24 +1318,12 @@ public function shouldDiscoverEvents()
 // The event function dispatches the given event to its listeners:
 event(new UserRegistered($user));
 
-
-/***** Queue *****/
-
-
-/***** Broadcasting *****/
+## Broadcasting
 "broadcast" your server-side Laravel events over a WebSocket connection.
 Broadcasting your Laravel events allows you to share the same event names and data 
 between your server-side Laravel application and your client-side JavaScript application.
 
-
-/***** Console *****/
-
-
-/***** Task Scheduling *****/
-
-
-
-/***** Service Container *****/
+## Service Container
 // access to the container in service provider
 $this->app
 
@@ -1357,8 +1349,5 @@ when a class needs an implementation of EventPusher.
 Now we can type-hint the EventPusher interface in a constructor, 
 or any other location where dependencies are injected by the service container.
 
-/***** Error *****/
+## Error
 abort(404);
-
-</code></pre>
-
