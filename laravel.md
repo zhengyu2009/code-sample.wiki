@@ -1265,12 +1265,15 @@ Mail::to($request->user())
     ->queue($message);
 
 ## Notification
+```
 php artisan make:notification InvoicePaid
-Notifications may be sent in two ways: using the notify method of the Notifiable trait or using the Notification facade. 
-The Notifiable trait is included on your application's App\Models\User model by default
-
+```
+Notifications may be sent in two ways: using the notify method of the Notifiable trait or using the Notification facade.  
+The Notifiable trait is included on your application's App\Models\User model by default  
+```
 use Illuminate\Support\Facades\Notification;
 Notification::send($users, new InvoicePaid($invoice));
+```
 
 ## Event
 Laravel's events provide a simple observer implementation, 
