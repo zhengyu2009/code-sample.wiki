@@ -349,15 +349,16 @@ return response()->download($pathToFile, $name, $headers);
 return response()->download($pathToFile)->deleteFileAfterSend();
 
 
-/***** Session *****/
-// You may also use the global session PHP function to retrieve and store data in the session
-// Retrieve a piece of data from the session...
+## Session
+```
+// You may also use the global session PHP function to retrieve and store data in the session  
+// Retrieve a piece of data from the session...  
 $value = session('key');
 
-// Specifying a default value...
+// Specifying a default value...  
 $value = session('key', 'default');
 
-// Store a piece of data in the session...
+// Store a piece of data in the session...  
 session(['key' => 'value']);
 
 $value = $request->session()->get('key');
@@ -394,6 +395,7 @@ Session::flash('status', 'Task was successful!');
 // keep the flash data for an additional request
 $request->session()->reflash();
 $request->session()->keep(['username', 'email']);
+```
 
 /***** Authentication *****/
 1) When using a web browser, a user will provide their username and password via a login form. 
