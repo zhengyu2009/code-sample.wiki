@@ -545,8 +545,9 @@ $table->string('name', 100); // VARCHAR equivalent column with a length.
 ->nullable()->comment('コメント)
 
 
-/***** Eloquent *****/
-// get DB columns name'
+## Eloquent
+```
+// get DB columns name
 Schema::getColumnListing($table);
 // Each database table has a corresponding "Model" which is used to interact with that table.
 
@@ -739,7 +740,7 @@ App\Flight::withTrashed()
 $flight->forceDelete();
 // Force deleting all related models...
 $flight->history()->forceDelete();
-
+```
 
 /***** Relation *****/
 class User extends Model
