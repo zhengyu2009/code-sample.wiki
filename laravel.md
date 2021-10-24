@@ -429,7 +429,8 @@ if (Auth::viaRemember()) {
 Gates are most applicable to actions which are not related to any model or resource, such as viewing an administrator dashboard. 
 In contrast, policies should be used when you wish to authorize an action for a particular model or resource.
 
-/***** Validation *****/
+## Validation
+```
 $validatedData = $request->validate([
     'title' => ['required', 'unique:posts', 'max:255'],
     'body' => ['required'],
@@ -538,7 +539,7 @@ $messages = [
 
 // force validation error
 throw new ValidationException($validator);
-
+```
 
 /***** Database Migrations *****/
 $table->string('name', 100); // VARCHAR equivalent column with a length.
