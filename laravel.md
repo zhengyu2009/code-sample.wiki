@@ -30,6 +30,7 @@
 <?php xdebug_break(); ?>
 
 ## URL Generation
+```
 echo url("/posts/{$post->id}");
 // http://example.com/posts/1
 
@@ -68,7 +69,7 @@ Route::get('/unsubscribe/{user}', function (Request $request) {
 // URLs For Controller Actions
 $url = action([HomeController::class, 'index']);
 $url = action([UserController::class, 'profile'], ['id' => 1]);
-
+```
 
 ## Routing
 /* The routes/web.php file defines routes that are for your web interface. 
