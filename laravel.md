@@ -27,7 +27,9 @@
  */
 
 ※blade debugには下記をbladeに挿入
+```
 <?php xdebug_break(); ?>
+```
 
 ## URL Generation
 ```
@@ -271,7 +273,8 @@ Route::apiResource('photos', 'PhotoController');
 php artisan make:controller API/PhotoController --api
 
 
-/***** Request *****/
+## Request
+```
 // http://domain.com/foo/bar, the path method will return foo/bar
 $request->path();
 // verify that the incoming request path matches a given pattern
@@ -325,6 +328,7 @@ $username = $request->old('username');
 */
 
 $request->file('file')->getSize();
+```
 
 /***** Response *****/
 // Redirecting With Flashed Session Data
