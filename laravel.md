@@ -330,7 +330,8 @@ $username = $request->old('username');
 $request->file('file')->getSize();
 ```
 
-/***** Response *****/
+## Response
+```
 // Redirecting With Flashed Session Data
 return redirect('dashboard')->with('status', 'Profile updated!');
 // display the flashed message from the session.
@@ -352,7 +353,7 @@ return response()->json([
 return response()->download($pathToFile);
 return response()->download($pathToFile, $name, $headers);
 return response()->download($pathToFile)->deleteFileAfterSend();
-
+```
 
 ## Session
 ```
