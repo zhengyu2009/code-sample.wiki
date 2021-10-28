@@ -1,4 +1,3 @@
-<pre><code>
 /**
  * String
  * Event
@@ -14,7 +13,10 @@
  * AJAX
  */
 
-/***** String *****/
+![](https://html.spec.whatwg.org/images/asyncdefer.svg)
+
+## String
+```
 // 文字連結
 str1 + str2;
 
@@ -37,8 +39,10 @@ function formatDate (date, format)
 
 // es6
 let message = `${student.name} please see ${teacher.name} in ${teacher.room} to pick up your report card.`;
+```
 
-/***** Event******/
+## Event
+```
 // getElementsByClassNameに対するaddEventListener
 // 下記コードがエラーになった
 document.getElementsByClassName( "jpg" ).addEventListener( "click", function(e) {...});
@@ -57,8 +61,10 @@ for (i = 0; i < jpgBtn.length; i++) {
 <form onsubmit="任意のJavaScript関数"></form>
 <form onsubmit="return validate()"></form>
 // validate()のみの場合、onsubmit="true/false"だけだから、常にsubmit. returnしなければいけない
+```
 
-/***** Array *****/
+## Array
+```
 let fruits = ['Apple', 'Banana'];
 let len = fruits.length; // 2
 let last = fruits[fruits.length - 1]; // Banana
@@ -82,15 +88,19 @@ arr.find(x => x.id == 1) // [{id: 1, value: 'aaa'}, {id:2, value: 'bbb'}]なら�
 
 // get keys of 連想配列(object)
 Object.keys(validationErrors)
+```
 
-/*****二次配列 ******/
+## 二次配列
+```
 var orgSize = [];
 orgSize[0]['width'] = 120;
 // というふうにorgSizeを二次配列として使おうが、エラーになった。
 orgSize[0] = {width:120};
 // のように、さらに配列宣言をしないといけない。
+```
 
-/***** For in JS *****/
+## For in JS
+```
 // [For loop]
 const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 for (let i = 0; i < digits.length; i++) {
@@ -198,8 +208,10 @@ function sum(...nums) {
   }
   return total;
 }
+```
 
-/***** Arrow Function *****/
+## Arrow Function
+```
 const upperizedNames = ['Farrin', 'Kagure', 'Asser'].map(function(name) {
   return name.toUpperCase();
 });
@@ -220,8 +232,10 @@ orderIceCream('chocolate', 'waffle');
 // With regular functions, the value of this is set based on how the function is called. 
 // With arrow functions, the value of this is based on the function's surrounding context. 
 // In other words, the value of this inside an arrow function is the same as the value of this outside the function.
+```
 
-/***** Class ES6 *****/
+## Class ES6
+```
 // 従来の定義
 var Car = function(loc) {
     var obj = Object.create(Car.methods);
@@ -268,8 +282,10 @@ class GrannySmith extends Apple {
     super(energy);
   }
 }
+```
 
-/***** JS DOM *****/
+## JS DOM
+```
 // get element, ElementはNodeの１種類
 document.getElementById('footer');
 document.getElementsByClassName('brand-color');
@@ -326,9 +342,10 @@ mainHeading.setAttribute('style', 'color: blue; background-color: orange; font-s
 .className 
 // returns a live DOMTokenList collection of the class attributes of the element. method付いている
 .classList
+```
 
-
-/***** classList *****/
+## classList
+```
 const div = document.createElement('div');
 div.className = 'foo';
 
@@ -338,31 +355,34 @@ console.log(div.outerHTML);
 // classList API を用いてクラスを除去、追加
 div.classList.remove("foo");
 div.classList.add("anotherclass");
+```
 
-
-/***** File API *****/
+## File API
+```
 // <input type="file" id="input" multiple>
 // Accessing the first selected file
 const selectedFile = document.getElementById('input').files[0];
 selectedFile.name
 selectedFile.size
 selectedFile.type
+```
 
-/***** Local Storage*****/
+## Local Storage
 localStorage is similar to sessionStorage, except that while data stored in localStorage has no expiration time, 
 data stored in sessionStorage gets cleared when the page session ends — that is, when the page is closed.
 
 data stored by a script on a site accessed with HTTP (e.g., http://example.com) is put in a different localStorage object from the same site accessed with HTTPS (e.g., https://example.com).
 
 The keys and the values are always in the UTF-16 DOMString format, which uses two bytes per character.
-
+```
 localStorage.setItem('myCat', 'Tom');
 const cat = localStorage.getItem('myCat');
 localStorage.removeItem('myCat');
 localStorage.clear();
+```
 
-
-/***** AJAX *****/
+## AJAX
+```
 // ajaxSetupした内容をいったん無効化
 $.ajaxSetup({
   headers: {
@@ -465,4 +485,4 @@ $.ajaxSettings.headers["X-CSRF-TOKEN"] = $('meta[name="csrf-token"]').attr('cont
         elem.value = elem.value.replace(/,/g, '');
     });
 </script>
-</code></pre>
+```
